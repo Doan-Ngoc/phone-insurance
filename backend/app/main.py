@@ -8,7 +8,6 @@ app = FastAPI(title="Starter API")
 # If you only go through Next server routes, it's still harmless to keep this.
 origins = [
     "http://localhost:3000",
-    "http://127.0.0.1:3000",
 ]
 app.add_middleware(
     CORSMiddleware,
@@ -18,20 +17,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-@app.get("/health")
-def health():
-    return {"status": "ok"}
 
 @app.get("/hello")
 def hello():
-    return {"msg": "hi"}
+    return {"msg": "hiii"}
 
-# tiny fake "DB"
-USERS = [
-    {"id": 1, "name": "Ada Lovelace"},
-    {"id": 2, "name": "Grace Hopper"},
-]
-
-@app.get("/users")
-def list_users():
-    return {"users": USERS}
